@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "567517232112",
+    "project_id": "grauda-3510d",
+    "storage_bucket": "grauda-3510d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:567517232112:android:1bdbc09bcb7e545ce3bb35",
+        "android_client_info": {
+          "package_name": "com.nexux.garuda_secure"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYceWtoVz1g3lQCU4brOtY71LhYWW3ut4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

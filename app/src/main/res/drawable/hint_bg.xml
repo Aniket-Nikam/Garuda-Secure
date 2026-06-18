@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  hint_bg.xml
+  Place in: res/drawable/hint_bg.xml
+
+  Subtle blue-tinted background for the educational hints block shown
+  in the result card. Uses a left-side accent border via layer-list.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Full background fill -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="#0D1565C0" /> <!-- ~5% blue -->
+        </shape>
+    </item>
+
+    <!-- Left accent stripe -->
+    <item android:right="0dp" android:top="0dp" android:bottom="0dp"
+        android:width="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="#FF1565C0" />
+        </shape>
+    </item>
+
+</layer-list>

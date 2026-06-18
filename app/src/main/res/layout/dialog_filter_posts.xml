@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_background"
+    android:paddingTop="28dp"
+    android:paddingBottom="24dp"
+    android:paddingHorizontal="24dp">
+
+    <!-- Header with Icon -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="4dp">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_filter"
+            app:tint="?attr/colorPrimary"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Filter Posts"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:letterSpacing="0.01" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose a category to view specific posts"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:layout_marginBottom="24dp"
+        android:paddingStart="40dp"
+        android:alpha="0.85" />
+
+    <!-- Scrollable Filter Options -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxHeight="320dp"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:singleSelection="true"
+            app:chipSpacingHorizontal="10dp"
+            app:chipSpacingVertical="10dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✨ All Posts"
+                android:textSize="15sp"
+                android:checked="true"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNotice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📢 Notice"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAdvisory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📋 Advisory"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAwareness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🚨 Awareness"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipScam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️ Scam Alert"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSecurityRisk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛡️ Security Risk"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNewFraud"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔥 New Fraud"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipQuestion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="❓ Question"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipOther"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💬 Other"
+                android:textSize="15sp"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="44dp"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+    </ScrollView>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?android:attr/dividerHorizontal"
+        android:alpha="0.08"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:textSize="15sp"
+            android:textAllCaps="false"
+            android:paddingHorizontal="24dp"
+            android:letterSpacing="0"
+            android:textColor="?android:attr/textColorSecondary"
+            style="@style/Widget.Material3.Button.TextButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnApplyFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Apply Filter"
+            android:textSize="15sp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:paddingHorizontal="32dp"
+            android:letterSpacing="0"
+            android:layout_marginStart="12dp"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_filter"
+            app:iconSize="18dp"
+            app:iconGravity="textStart"
+            style="@style/Widget.Material3.Button" />
+
+    </LinearLayout>
+
+</LinearLayout>

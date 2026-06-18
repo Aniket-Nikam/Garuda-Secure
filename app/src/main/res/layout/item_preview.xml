@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardMediaPreview"
+    android:layout_width="120dp"
+    android:layout_height="120dp"
+    android:layout_marginEnd="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:strokeWidth="0dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Media Preview Image -->
+        <ImageView
+            android:id="@+id/imageMediaPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Media preview" />
+
+        <!-- Video Play Icon Overlay -->
+        <ImageView
+            android:id="@+id/iconVideoPlay"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_play_circle"
+            android:visibility="gone"
+            app:tint="@color/white"
+            android:alpha="0.9"
+            android:contentDescription="Video" />
+
+        <!-- Gradient Overlay for Better Readability -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/gradient_bottom" />
+
+        <!-- File Size Text -->
+        <TextView
+            android:id="@+id/textFileSize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="8dp"
+            android:text="2.5 MB"
+            android:textSize="11sp"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="3dp"
+            android:background="@drawable/badge_background_dark"
+            android:drawableStart="@drawable/ic_file_size"
+            android:drawablePadding="4dp" />
+
+        <!-- Remove Button -->
+        <ImageView
+            android:id="@+id/btnRemoveMedia"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="6dp"
+            android:src="@drawable/ic_remove_circle"
+            android:background="@drawable/button_remove"
+            android:padding="4dp"
+            app:tint="@color/white"
+            android:contentDescription="Remove media"
+            android:clickable="true"
+            android:focusable="true" />
+
+    </FrameLayout>
+
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  chip_bg_dark.xml
+  Place in: res/drawable/chip_bg_dark.xml
+
+  Dark semi-transparent rounded pill overlaid on images for the
+  "📷 Real" / "🤖 AI" reveal chips. Colour is set programmatically
+  (green or purple) so only the shape is defined here.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <corners android:radius="6dp" />
+
+    <!-- Fallback colour — overridden in code via setBackgroundColor() -->
+    <solid android:color="#CC2E7D32" />
+
+</shape>

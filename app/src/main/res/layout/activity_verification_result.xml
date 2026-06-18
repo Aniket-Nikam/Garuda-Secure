@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/scrimView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#00000000"/>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/coordinatorLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/bottomSheet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:background="@drawable/bg_sheet_rounded"
+            app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+            app:behavior_peekHeight="440dp"
+            app:behavior_hideable="true"
+            app:behavior_skipCollapsed="false"
+            app:behavior_fitToContents="true"
+            app:layout_insetEdge="bottom">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingBottom="36dp">
+
+                <View
+                    android:layout_width="36dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="4dp"
+                    android:background="@drawable/bg_drag_handle"/>
+
+                <!-- LOADING STATE -->
+                <LinearLayout
+                    android:id="@+id/layoutLoading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="56dp"
+                    android:paddingBottom="56dp"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:visibility="gone">
+                    <ProgressBar
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:indeterminateTint="#A855F7"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Garuda Secure Scan..."
+                        android:textColor="#E8E8FF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="20dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Please Wait Garauda is Scanning for suspicious activity."
+                        android:textColor="#666688"
+                        android:textSize="13sp"
+                        android:layout_marginTop="6dp"/>
+                </LinearLayout>
+
+                <!-- ERROR STATE -->
+                <LinearLayout
+                    android:id="@+id/layoutError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:paddingTop="48dp"
+                    android:paddingBottom="48dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚠️"
+                        android:textSize="40sp"
+                        android:layout_marginBottom="14dp"/>
+                    <TextView
+                        android:id="@+id/errorTitleText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Analysis Failed"
+                        android:textColor="#FF7070"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView
+                        android:id="@+id/errorMessageText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Something went wrong. Please try again."
+                        android:textColor="#AAAACC"
+                        android:textSize="13sp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:layout_marginBottom="28dp"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRetry"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Try Again"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#6D28D9"
+                        app:cornerRadius="14dp"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDismissError"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Dismiss"
+                        android:textAllCaps="false"
+                        android:textColor="#888899"
+                        android:textSize="13sp"
+                        android:layout_marginTop="8dp"
+                        app:backgroundTint="@android:color/transparent"
+                        app:cornerRadius="14dp"/>
+                </LinearLayout>
+
+                <!-- RESULT CONTENT -->
+                <LinearLayout
+                    android:id="@+id/layoutContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- HEADER -->
+                    <LinearLayout
+                        android:id="@+id/headerSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="end"
+                            android:layout_marginBottom="12dp">
+                            <ImageView
+                                android:id="@+id/btnCloseDialog"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:src="@drawable/ic_close"
+                                android:tint="#66FFFFFF"
+                                android:padding="6dp"
+                                android:background="@drawable/bg_close_btn"
+                                android:contentDescription="Close"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            <FrameLayout
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:layout_marginEnd="14dp">
+                                <View
+                                    android:layout_width="52dp"
+                                    android:layout_height="52dp"
+                                    android:background="@drawable/bg_icon_circle"/>
+                                <ImageView
+                                    android:id="@+id/statusIcon"
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_shield_check"
+                                    android:contentDescription="Status"/>
+                            </FrameLayout>
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:id="@+id/titleText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Verification Complete"
+                                    android:textColor="#E8E8FF"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold"
+                                    android:layout_marginBottom="6dp"/>
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical"
+                                    android:background="@drawable/bg_verdict_pill"
+                                    android:paddingStart="10dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingBottom="4dp">
+                                    <TextView
+                                        android:id="@+id/verdictEmoji"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="✓"
+                                        android:textSize="12sp"
+                                        android:layout_marginEnd="5dp"/>
+                                    <TextView
+                                        android:id="@+id/verdictText"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="GENUINE"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="11sp"
+                                        android:textStyle="bold"
+                                        android:letterSpacing="0.08"/>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- STATS ROW -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="4dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="12dp"
+                            android:background="@drawable/bg_stat_tile"
+                            android:layout_marginEnd="5dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="TYPE"
+                                android:textColor="#666688"
+                                android:textSize="9sp"
+                                android:letterSpacing="0.1"
+                                android:textAllCaps="true"/>
+                            <TextView
+                                android:id="@+id/contentTypeText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="—"
+                                android:textColor="#DDDDFF"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:gravity="center"
+                                android:layout_marginTop="3dp"
+                                android:maxLines="2"
+                                android:ellipsize="end"/>
+                        </LinearLayout>
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/threatLevelCard"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="5dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#14A855F7">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:padding="12dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="THREAT"
+                                    android:textColor="#666688"
+                                    android:textSize="9sp"
+                                    android:letterSpacing="0.1"
+                                    android:textAllCaps="true"/>
+                                <TextView
+                                    android:id="@+id/threatLevelText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="—"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:gravity="center"
+                                    android:layout_marginTop="3dp"/>
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="12dp"
+                            android:background="@drawable/bg_stat_tile">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="CONFIDENCE"
+                                android:textColor="#666688"
+                                android:textSize="9sp"
+                                android:letterSpacing="0.1"
+                                android:textAllCaps="true"/>
+                            <TextView
+                                android:id="@+id/confidenceScoreText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="—"
+                                android:textColor="#DDDDFF"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:gravity="center"
+                                android:layout_marginTop="3dp"/>
+                            <ProgressBar
+                                android:id="@+id/confidenceProgressBar"
+                                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="4dp"
+                                android:layout_marginTop="6dp"
+                                android:max="100"
+                                android:progress="0"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Scam type -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/scamTypeCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="10dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="#3B1B1B"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:padding="13dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🚨  Scam Type: "
+                                android:textColor="#FF7070"
+                                android:textSize="12sp"
+                                android:textStyle="bold"/>
+                            <TextView
+                                android:id="@+id/scamTypeText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="#FFBBBB"
+                                android:textSize="12sp"/>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Forwarding info -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/forwardingInfoCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="#2B2200"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
+                        <TextView
+                            android:id="@+id/forwardingInfoText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="13dp"
+                            android:textColor="#FFDD80"
+                            android:textSize="12sp"
+                            android:lineSpacingExtra="4dp"/>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- SUMMARY -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📋  SUMMARY"
+                        android:textColor="#555577"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.1"
+                        android:textAllCaps="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
+                        android:id="@+id/summaryText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:padding="14dp"
+                        android:textColor="#C8C8E8"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="5dp"
+                        android:background="@drawable/bg_summary_card"/>
+
+                    <!-- ANALYSIS TOGGLE -->
+                    <TextView
+                        android:id="@+id/toggleAnalysis"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="▼  Show detailed analysis"
+                        android:textColor="#7C3AED"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="4dp"/>
+                    <LinearLayout
+                        android:id="@+id/analysisSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+                        <TextView
+                            android:id="@+id/analysisText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"
+                            android:layout_marginTop="4dp"
+                            android:padding="14dp"
+                            android:textColor="#AAAACC"
+                            android:textSize="12sp"
+                            android:lineSpacingExtra="5dp"
+                            android:background="@drawable/bg_info_card"/>
+                    </LinearLayout>
+
+                    <!-- Compat stubs -->
+                    <LinearLayout android:id="@+id/dateValidationSection"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp" android:layout_marginTop="8dp"
+                        android:padding="12dp" android:background="@drawable/bg_info_card"
+                        android:visibility="gone"/>
+                    <LinearLayout android:id="@+id/factCheckSection"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp" android:layout_marginTop="8dp"
+                        android:padding="12dp" android:background="@drawable/bg_info_card"
+                        android:visibility="gone"/>
+                    <LinearLayout android:id="@+id/contactVerificationSection"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp" android:layout_marginTop="8dp"
+                        android:padding="12dp" android:background="@drawable/bg_info_card"
+                        android:visibility="gone"/>
+                    <LinearLayout android:id="@+id/upiValidationSection"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp" android:layout_marginTop="8dp"
+                        android:padding="12dp" android:background="@drawable/bg_info_card"
+                        android:visibility="gone"/>
+
+                    <!-- RED FLAGS -->
+                    <LinearLayout
+                        android:id="@+id/redFlagsSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="10dp"
+                        android:visibility="gone">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🚩  WARNING SIGNS"
+                            android:textColor="#CC4444"
+                            android:textSize="10sp"
+                            android:letterSpacing="0.1"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="6dp"/>
+                        <LinearLayout
+                            android:id="@+id/redFlagsContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:background="@drawable/bg_red_flags_card"/>
+                    </LinearLayout>
+
+                    <!-- RECOMMENDATION -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡  WHAT TO DO"
+                        android:textColor="#336633"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.1"
+                        android:textAllCaps="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"/>
+                    <TextView
+                        android:id="@+id/recommendationText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:padding="14dp"
+                        android:textColor="#AADDAA"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="4dp"
+                        android:background="@drawable/bg_recommendation_card"/>
+
+                    <!-- BUTTONS -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReportScam"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="20dp"
+                        android:text="🚨  Report This Scam"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        app:backgroundTint="#7A1A1A"
+                        app:strokeColor="#CC2222"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="14dp"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDone"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="8dp"
+                        android:text="Done"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#6D28D9"
+                        app:cornerRadius="14dp"/>
+                    <View android:id="@+id/btnVerifyAnother"
+                        android:layout_width="0dp" android:layout_height="0dp"
+                        android:visibility="gone"/>
+
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

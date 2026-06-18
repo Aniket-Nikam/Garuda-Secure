@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Existing colors -->
+    <color name="purple_primary">#6B3FE4</color>
+    <color name="purple_primary_dark">#4B2FAE</color>
+    <color name="cyan_secondary">#4CC9F0</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- iOS Style Colors -->
+    <color name="ios_blue">#007AFF</color>
+    <color name="ios_green">#34C759</color>
+    <color name="ios_red">#FF3B30</color>
+    <color name="ios_orange">#FF9500</color>
+    <color name="ios_yellow">#FFCC00</color>
+
+    <!-- Light theme colors -->
+    <color name="app_background">#FFFFFF</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="text_primary">#000000</color>
+    <color name="text_secondary">#FF000000</color>
+
+    <!-- Dark theme colors -->
+    <color name="app_background_dark">#FF000000</color>
+    <color name="app_surface_dark">#FF000000</color>
+    <color name="text_primary_dark">#FFFFFF</color>
+
+    <color name="grey">#CACACA</color>
+    <color name="onSurfaceVariant">#6B7280</color>
+
+    <color name="chip_background">#F0F0F5</color>
+    <color name="chip_background_dark">#2A2A3A</color>
+
+    <color name="chip_background_subtle">#12000000</color>
+
+
+    <color name="info_blue">#2196F3</color>
+    <color name="info_blue_light">#E3F2FD</color>
+    <color name="background_secondary">#F5F5F5</color>
+
+
+
+    <color name="primary">#1976D2</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="accent">#FF9800</color>
+
+    <!-- Common Colors -->
+    <color name="success_green">#4CAF50</color>
+    <color name="error_red">#F44336</color>
+    <color name="warning_orange">#FF9800</color>
+
+    <!-- Light Theme (Default) -->
+    <color name="light_background">#FFFFFF</color>
+    <color name="light_surface">#FAFAFA</color>
+    <color name="light_text_primary">#212121</color>
+    <color name="light_text_secondary">#757575</color>
+
+    <!-- Dark Theme -->
+    <color name="dark_background">#121212</color>
+    <color name="dark_surface">#1E1E1E</color>
+    <color name="dark_text_primary">#FFFFFF</color>
+    <color name="dark_text_secondary">#B0B0B0</color>
+
+    <!-- Dialog - Light Theme (Default) -->
+    <color name="dialog_icon_background_light">#E3F2FD</color>
+    <color name="dialog_info_card_background_light">#F5F5F5</color>
+    <color name="dialog_divider_light">#E0E0E0</color>
+    <color name="button_stroke_light">#E0E0E0</color>
+
+    <!-- Dialog - Dark Theme -->
+    <color name="dialog_icon_background_dark">#1E3A5F</color>
+    <color name="dialog_info_card_background_dark">#2A2A2A</color>
+    <color name="dialog_divider_dark">#3A3A3A</color>
+    <color name="button_stroke_dark">#3A3A3A</color>
+
+    <!-- Privacy Card - Light Theme (Default) -->
+    <color name="privacy_card_background_light">#1976D2</color>
+    <color name="privacy_card_text_light">#FFFFFF</color>
+
+    <!-- Privacy Card - Dark Theme -->
+    <color name="privacy_card_background_dark">#2196F3</color>
+    <color name="privacy_card_text_dark">#FFFFFF</color>
+
+    <!-- Badge - Light Theme (Default) -->
+    <color name="badge_background_light">#E8F5E9</color>
+
+    <!-- Badge - Dark Theme -->
+    <color name="badge_background_dark">#1B5E20</color>
+
+    <!-- Default Theme References (Light) -->
+    <color name="dialog_icon_background">@color/dialog_icon_background_light</color>
+    <color name="dialog_info_card_background">@color/dialog_info_card_background_light</color>
+    <color name="dialog_divider">@color/dialog_divider_light</color>
+    <color name="button_stroke">@color/button_stroke_light</color>
+    <color name="privacy_card_background">@color/privacy_card_background_light</color>
+    <color name="privacy_card_text">@color/privacy_card_text_light</color>
+    <color name="badge_background">@color/badge_background_light</color>
+</resources>

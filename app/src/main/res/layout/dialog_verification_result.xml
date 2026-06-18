@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="16dp"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="?attr/colorSurface">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxHeight="700dp"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Header Section with Dynamic Gradient Background -->
+                <RelativeLayout
+                    android:id="@+id/headerSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/gradient_header"
+                    android:padding="24dp">
+
+                    <!-- Close Button -->
+                    <ImageView
+                        android:id="@+id/btnCloseDialog"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_alignParentEnd="true"
+                        android:src="@drawable/ic_close"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Close"
+                        android:padding="4dp"
+                        app:tint="@android:color/white" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/btnCloseDialog"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <!-- Status Icon (Color-coded) -->
+                        <ImageView
+                            android:id="@+id/statusIcon"
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:src="@drawable/ic_shield_check"
+                            android:contentDescription="Status Icon"
+                            app:tint="@android:color/white"
+                            android:elevation="4dp" />
+
+                        <!-- Title -->
+                        <TextView
+                            android:id="@+id/titleText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Verification Complete"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="@android:color/white"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center"
+                            android:elevation="2dp" />
+
+                        <!-- Verdict Badge -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:background="@drawable/badge_background"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="10dp"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center"
+                            android:elevation="2dp">
+
+                            <TextView
+                                android:id="@+id/verdictEmoji"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="✓"
+                                android:textSize="20sp"
+                                android:layout_marginEnd="8dp" />
+
+                            <TextView
+                                android:id="@+id/verdictText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="GENUINE"
+                                android:textSize="17sp"
+                                android:textStyle="bold"
+                                android:textColor="@android:color/white" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </RelativeLayout>
+
+                <!-- Content Section -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Info Cards Grid -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="2"
+                        android:layout_marginBottom="16dp">
+
+                        <!-- Content Type Card -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Content Type"
+                                    android:textSize="11sp"
+                                    android:textColor="?android:attr/textColorSecondary"
+                                    android:textStyle="bold"
+                                    android:textAllCaps="true"
+                                    android:letterSpacing="0.05"
+                                    android:layout_marginBottom="6dp" />
+
+                                <TextView
+                                    android:id="@+id/contentTypeText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="💬 WhatsApp"
+                                    android:textSize="15sp"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textStyle="bold"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Threat Level Card (Color-coded) -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/threatLevelCard"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="16dp"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Threat Level"
+                                    android:textSize="11sp"
+                                    android:textColor="?android:attr/textColorSecondary"
+                                    android:textStyle="bold"
+                                    android:textAllCaps="true"
+                                    android:letterSpacing="0.05"
+                                    android:layout_marginBottom="6dp" />
+
+                                <TextView
+                                    android:id="@+id/threatLevelText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🟢 LOW"
+                                    android:textSize="15sp"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:textStyle="bold"
+                                    android:gravity="center" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                    <!-- Confidence Score Card with Color-coded Progress -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+<!--                        <LinearLayout-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:orientation="vertical"-->
+<!--                            android:padding="18dp">-->
+
+<!--                            <LinearLayout-->
+<!--                                android:layout_width="match_parent"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:orientation="horizontal"-->
+<!--                                android:gravity="center_vertical"-->
+<!--                                android:layout_marginBottom="10dp">-->
+
+<!--                                <TextView-->
+<!--                                    android:layout_width="0dp"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:layout_weight="1"-->
+<!--                                    android:text="Confidence Score"-->
+<!--                                    android:textSize="14sp"-->
+<!--                                    android:textColor="?android:attr/textColorSecondary"-->
+<!--                                    android:textStyle="bold" />-->
+
+<!--                                <TextView-->
+<!--                                    android:id="@+id/confidenceScoreText"-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:text="85%"-->
+<!--                                    android:textSize="22sp"-->
+<!--                                    android:textColor="?attr/colorOnSurface"-->
+<!--                                    android:textStyle="bold" />-->
+<!--                            </LinearLayout>-->
+
+<!--                            <ProgressBar-->
+<!--                                android:id="@+id/confidenceProgressBar"-->
+<!--                                style="?android:attr/progressBarStyleHorizontal"-->
+<!--                                android:layout_width="match_parent"-->
+<!--                                android:layout_height="10dp"-->
+<!--                                android:progress="85"-->
+<!--                                android:max="100"-->
+<!--                                android:progressDrawable="@drawable/gradient_header" />-->
+<!--                        </LinearLayout>-->
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Scam Type Card (conditionally visible) -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/scamTypeCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="#FFEBEE">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="18dp"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🚨"
+                                android:textSize="28sp"
+                                android:layout_marginEnd="14dp" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Scam Type Detected"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#666666"
+                                    android:textAllCaps="true"
+                                    android:layout_marginBottom="4dp" />
+
+                                <TextView
+                                    android:id="@+id/scamTypeText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Phishing Attack"
+                                    android:textSize="16sp"
+                                    android:textColor="#D32F2F"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Forwarding Info Card (conditionally visible) -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/forwardingInfoCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:visibility="gone"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFF3E0">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="18dp"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗️"
+                                android:textSize="26sp"
+                                android:layout_marginEnd="14dp" />
+
+                            <TextView
+                                android:id="@+id/forwardingInfoText"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="This message has been forwarded many times.\n⚠️ Be extra cautious with forwarded messages!"
+                                android:textSize="13sp"
+                                android:textColor="#E65100"
+                                android:lineSpacingExtra="3dp" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?attr/colorSurfaceVariant"
+                        android:layout_marginVertical="16dp" />
+
+                    <!-- Summary Section -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📋 SUMMARY"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="10dp" />
+
+                    <TextView
+                        android:id="@+id/summaryText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="This appears to be a genuine WhatsApp message from a verified source."
+                        android:textSize="15sp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:lineSpacingExtra="5dp"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Date Validation Section (NEW) -->
+                    <LinearLayout
+                        android:id="@+id/dateValidationSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:layout_marginBottom="12dp">
+                        <!-- Content added dynamically -->
+                    </LinearLayout>
+
+                    <!-- Fact-Check Section (NEW) -->
+                    <LinearLayout
+                        android:id="@+id/factCheckSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:layout_marginBottom="12dp">
+                        <!-- Content added dynamically -->
+                    </LinearLayout>
+
+                    <!-- Contact Verification Section (NEW) -->
+                    <LinearLayout
+                        android:id="@+id/contactVerificationSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:layout_marginBottom="12dp">
+                        <!-- Content added dynamically -->
+                    </LinearLayout>
+
+                    <!-- UPI Validation Section (NEW) -->
+                    <LinearLayout
+                        android:id="@+id/upiValidationSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:layout_marginBottom="12dp">
+                        <!-- Content added dynamically -->
+                    </LinearLayout>
+
+                    <!-- Detailed Analysis Toggle -->
+                    <TextView
+                        android:id="@+id/toggleAnalysis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="▼ Show Detailed Analysis"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        android:background="?attr/selectableItemBackground"
+                        android:padding="14dp"
+                        android:gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:drawablePadding="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <!-- Detailed Analysis Section (collapsible) -->
+                    <LinearLayout
+                        android:id="@+id/analysisSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:layout_marginBottom="16dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="2dp"
+                            app:cardBackgroundColor="?attr/colorSurfaceVariant">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="18dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🔬 DETAILED ANALYSIS"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="?android:attr/textColorSecondary"
+                                    android:letterSpacing="0.1"
+                                    android:layout_marginBottom="10dp" />
+
+                                <TextView
+                                    android:id="@+id/analysisText"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Comprehensive analysis details will appear here..."
+                                    android:textSize="14sp"
+                                    android:textColor="?attr/colorOnSurface"
+                                    android:lineSpacingExtra="5dp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                    <!-- Red Flags Section (conditionally visible) -->
+                    <LinearLayout
+                        android:id="@+id/redFlagsSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🚩 RED FLAGS DETECTED"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#D32F2F"
+                            android:layout_marginBottom="10dp" />
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="16dp"
+                            app:cardElevation="3dp"
+                            app:cardBackgroundColor="#FFEBEE">
+
+                            <LinearLayout
+                                android:id="@+id/redFlagsContainer"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <!-- Red flags will be added dynamically -->
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?attr/colorSurfaceVariant"
+                        android:layout_marginVertical="16dp" />
+
+                    <!-- Recommendation Section -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡 RECOMMENDATION"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="10dp" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="#E8F5E9">
+
+                        <TextView
+                            android:id="@+id/recommendationText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="This content appears safe. However, always verify sensitive information through official channels."
+                            android:textSize="14sp"
+                            android:textColor="#1B5E20"
+                            android:lineSpacingExtra="5dp"
+                            android:padding="18dp" />
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Action Buttons -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="24dp">
+
+                        <!-- Report Scam Button (conditionally visible) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnReportScam"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:text="🚨 Report This Scam"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:backgroundTint="#D32F2F"
+                            android:textColor="@android:color/white"
+                            android:layout_marginBottom="12dp"
+                            android:visibility="gone"
+                            app:cornerRadius="14dp"
+                            app:elevation="4dp"
+                            app:icon="@drawable/ic_report"
+                            app:iconGravity="textStart"
+                            app:iconPadding="8dp" />
+
+                        <!-- Verify Another Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVerifyAnother"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:text="🔍 Verify Another"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:backgroundTint="@color/primary"
+                            android:textColor="@android:color/white"
+                            android:layout_marginBottom="12dp"
+                            app:cornerRadius="14dp"
+                            app:elevation="4dp" />
+
+                        <!-- Done Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDone"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:text="Done"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:backgroundTint="@android:color/transparent"
+                            android:textColor="@color/primary"
+                            app:cornerRadius="14dp"
+                            app:strokeColor="@color/primary"
+                            app:strokeWidth="2dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</FrameLayout>

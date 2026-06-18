@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    accessibility_service_config.xml
+    Place in: res/xml/accessibility_service_config.xml
+
+    android:canTakeScreenshot="true"  — enables takeScreenshot() on API 31+
+    android:canRetrieveWindowContent  — required for node text extraction
+    flagRetrieveInteractiveWindows    — also set programmatically in onServiceConnected()
+                                        for API 30 compatibility
+-->
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="100"
+    android:description="@string/accessibility_service_description"/>

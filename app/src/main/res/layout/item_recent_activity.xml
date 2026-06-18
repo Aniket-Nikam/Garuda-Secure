@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Activity Icon -->
+    <TextView
+        android:id="@+id/tvActivityIcon"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:text="📢"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:backgroundTint="?attr/colorPrimaryContainer"
+        android:layout_marginEnd="12dp" />
+
+    <!-- Content Section -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Header Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:id="@+id/tvAuthorName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Admin User"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorPrimary"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <ImageView
+                android:id="@+id/ivVerifiedBadge"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:src="@drawable/ic_verified"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="8dp"
+                android:visibility="gone"
+                app:tint="?attr/colorPrimary" />
+
+            <TextView
+                android:id="@+id/tvTimestamp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5m ago"
+                android:textSize="11sp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:alpha="0.7" />
+        </LinearLayout>
+
+        <!-- Activity Description -->
+        <TextView
+            android:id="@+id/tvActivityText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Posted in Scam Alert: New phishing attempt detected"
+            android:textSize="12sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Category Badge -->
+        <TextView
+            android:id="@+id/tvCategoryName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scam Alert"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary"
+            android:background="@drawable/bg_category_badge_small"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

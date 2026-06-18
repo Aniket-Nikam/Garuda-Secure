@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Garuda Secure</string>
+    <string name="background_image">Background Image</string>
+
+    <string name= "version_name">Version 1.0.0</string>
+    <string name= "version">1.0.1</string>
+
+    <string name="default_web_client_id">567517232112-ibommgdpraufl1q3m0vbsionh7to563u.apps.googleusercontent.com</string>
+
+    <!-- iOS Style -->
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="accessibility_service_description" />
+    <string name="accessibility_service_label" />
+
+
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  chip_bg.xml
+  Place in: res/drawable/chip_bg.xml
+
+  Semi-transparent rounded pill used for the live score chip in the top bar.
+  Adapts to light/dark themes via alpha on a primary-tinted white fill.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <corners android:radius="50dp" />
+
+    <solid android:color="#1A6200EE" />  <!-- ~10% purple tint -->
+
+    <stroke
+        android:width="1dp"
+        android:color="#336200EE" />     <!-- ~20% purple border -->
+
+</shape>

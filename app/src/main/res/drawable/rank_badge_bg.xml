@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  rank_badge_bg.xml
+  Place in: res/drawable/rank_badge_bg.xml
+
+  Semi-transparent white circle used as background for the
+  rank emoji in the Games hub rank card.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#28FFFFFF" />
+</shape>

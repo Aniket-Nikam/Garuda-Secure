@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+
+    <item
+        android:id="@+id/nav_verify"
+        android:icon="@drawable/ic_report"
+        android:title="Verify" />
+
+    <item
+        android:id="@+id/nav_community"
+        android:icon="@drawable/ic_community"
+        android:title="Community" />
+    <item
+        android:id="@+id/nav_game"
+        android:icon="@drawable/ic_games"
+        android:title="Games" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_garuda_logo"
+        android:title="Profile" />
+</menu>

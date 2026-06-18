@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  overlay_threat_card.xml
+  Uses CardView (NOT MaterialCardView) and plain Button (NOT MaterialButton)
+  — safe for WindowManager/Service inflation with no Material theme.
+
+  EVERY id here matches exactly what GarudaOverlayManager.java calls:
+    R.id.ivThreatIcon
+    R.id.tvOverlayTitle
+    R.id.tvOverlayCategory
+    R.id.tvOverlayReason
+    R.id.layoutOverlaySender
+    R.id.tvOverlaySender
+    R.id.tvOverlayClose
+    R.id.btnOverlayViewDetails
+    R.id.btnOverlayDismiss
+    R.id.cardOverlayUrl
+    R.id.tvOverlayUrl
+    R.id.btnOverlayVerifyUrl
+
+  No external drawables used — all backgrounds are inline colors.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- ══ MAIN CARD ═════════════════════════════════════════════════ -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:useCompatPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- ── Header: icon + title/category + close X ── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <!-- ivThreatIcon — bound in GarudaOverlayManager -->
+                <ImageView
+                    android:id="@+id/ivThreatIcon"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_error"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Threat icon" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <!-- tvOverlayTitle — bound in GarudaOverlayManager -->
+                    <TextView
+                        android:id="@+id/tvOverlayTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Threat Detected"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#C62828" />
+
+                    <!-- tvOverlayCategory — bound in GarudaOverlayManager -->
+                    <TextView
+                        android:id="@+id/tvOverlayCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PHISHING"
+                        android:textSize="12sp"
+                        android:textColor="#E53935"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+                <!-- tvOverlayClose — bound in GarudaOverlayManager -->
+                <TextView
+                    android:id="@+id/tvOverlayClose"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:text="X"
+                    android:textSize="16sp"
+                    android:gravity="center"
+                    android:textColor="#757575"
+                    android:background="@android:color/transparent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Dismiss" />
+
+            </LinearLayout>
+
+            <!-- ── Divider ── -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#1A000000"
+                android:layout_marginBottom="12dp" />
+
+            <!-- ── Sender row — layoutOverlaySender + tvOverlaySender ── -->
+            <LinearLayout
+                android:id="@+id/layoutOverlaySender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="From: "
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#616161" />
+
+                <TextView
+                    android:id="@+id/tvOverlaySender"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="12sp"
+                    android:textColor="#212121"
+                    android:ellipsize="end"
+                    android:maxLines="1" />
+
+            </LinearLayout>
+
+            <!-- ── Reason — tvOverlayReason ── -->
+            <TextView
+                android:id="@+id/tvOverlayReason"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="#424242"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginBottom="14dp" />
+
+            <!-- ══ URL CARD — cardOverlayUrl ══
+                 Visible only when SMS contains a link.
+                 Contains tvOverlayUrl + btnOverlayVerifyUrl.
+            ════════════════════════════════════ -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardOverlayUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FFF3E0"
+                app:useCompatPadding="false"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- Label row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_warning"
+                            android:layout_marginEnd="6dp"
+                            android:contentDescription="Warning" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Suspicious Link"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#E65100" />
+
+                    </LinearLayout>
+
+                    <!-- tvOverlayUrl — bound in GarudaOverlayManager -->
+                    <TextView
+                        android:id="@+id/tvOverlayUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:textSize="11sp"
+                        android:textColor="#BF360C"
+                        android:maxLines="3"
+                        android:ellipsize="end"
+                        android:layout_marginBottom="10dp" />
+
+                    <!-- btnOverlayVerifyUrl — bound in GarudaOverlayManager -->
+                    <Button
+                        android:id="@+id/btnOverlayVerifyUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:text="Verify URL Authenticity"
+                        android:textSize="13sp"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:background="@drawable/btn_verify_bg"
+                        android:stateListAnimator="@null"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- ══ ACTION BUTTONS ══════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- btnOverlayViewDetails — bound in GarudaOverlayManager -->
+                <Button
+                    android:id="@+id/btnOverlayViewDetails"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="View Details"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:background="@drawable/btn_details_bg"
+                    android:stateListAnimator="@null"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- btnOverlayDismiss — bound in GarudaOverlayManager -->
+                <Button
+                    android:id="@+id/btnOverlayDismiss"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="Dismiss"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:background="@drawable/btn_dismiss_bg"
+                    android:stateListAnimator="@null"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>

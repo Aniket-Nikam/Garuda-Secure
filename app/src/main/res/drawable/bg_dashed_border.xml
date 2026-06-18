@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dashed border background for the Deepfake Detector drop zone.
+    Note: Android's native <stroke dashWidth> does not render on all API levels.
+    For a reliable dashed border, use this as a layer-list with a GradientDrawable
+    set programmatically, OR use a custom View / ShapeDrawable in code.
+    This file provides the static fallback solid-outline version.
+    To get true dashes, call the following in your Activity/Fragment:
+        GradientDrawable gd = new GradientDrawable();
+        gd.setColor(Color.TRANSPARENT);
+        gd.setCornerRadius(dpToPx(16));
+        gd.setStroke(dpToPx(2), Color.parseColor("#9C27B0"), dpToPx(8), dpToPx(6));
+        cardDropZone.setBackground(gd);
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/colorSurface" />
+    <stroke
+        android:width="1.5dp"
+        android:color="#449C27B0"
+        android:dashWidth="8dp"
+        android:dashGap="6dp" />
+    <corners android:radius="16dp" />
+</shape>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Shield background -->
+    <path
+        android:fillColor="#FF6F00"
+        android:pathData="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5l-9,-4z" />
+
+    <!-- Warning triangle background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,6L7,16h10L12,6z" />
+
+    <!-- Exclamation mark in triangle - line -->
+    <path
+        android:fillColor="#FF6F00"
+        android:pathData="M11.5,10h1v3h-1z" />
+
+    <!-- Exclamation mark in triangle - dot -->
+    <path
+        android:fillColor="#FF6F00"
+        android:pathData="M11.5,14h1v1h-1z" />
+</vector>

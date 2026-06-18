@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Only override what changes in dark mode -->
+    <style name="Base.Theme.GarudaSecure" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Keep same iOS blue buttons -->
+        <item name="colorSecondary">@color/ios_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/ios_blue</item>
+        <item name="colorOnSecondaryContainer">@color/white</item>
+
+        <!-- Dark mode: Pure black background + white text -->
+        <item name="android:colorBackground">#FF000000</item>  <!-- Pure black -->
+        <item name="colorOnBackground">#FFFFFF</item>         <!-- White text -->
+
+        <item name="colorSurface">#FF000000</item>            <!-- Black surface -->
+        <item name="colorOnSurface">#FFFFFF</item>           <!-- White text on surface -->
+
+        <!-- Status bar: light icons on dark background -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+
+    </style>
+
+</resources>
